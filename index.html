@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pruthviraj Patil | Java Backend & Microservices Developer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            spring: '#4ade80', /* Spring Boot Green */
+                            java: '#f89820',   /* Java Orange */
+                            accent: '#6366f1', /* Indigo Accent */
+                            darkBg: '#090d16',  /* Deep Space Blue */
+                            panel: '#111827',  /* Premium Card bg */
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'glow-slow': 'glow 4s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        glow: {
+                            '0%': { boxShadow: '0 0 15px rgba(74, 222, 128, 0.2)' },
+                            '100%': { boxShadow: '0 0 25px rgba(99, 102, 241, 0.6)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Custom Scrollbar to match aesthetic */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090d16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4ade80;
+        }
+        
+        /* Smooth transitions for interactive state */
+        .glow-hover:hover {
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.35);
+            border-color: rgba(99, 102, 241, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-brand-darkBg text-slate-100 font-sans antialiased overflow-x-hidden">
+
+    <!-- Glassmorphic Header -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-brand-darkBg/80 backdrop-blur-md border-b border-slate-800/80 transition-all duration-300">
+        <div class="max-w-70vw mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo / Brand -->
+                <div class="flex items-center space-x-2">
+                    <div class="h-10 w-10 rounded-lg bg-gradient-to-tr from-brand-spring to-brand-accent flex items-center justify-center text-white font-bold text-lg shadow-md shadow-brand-spring/20">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <div>
+                        <span class="text-lg font-bold tracking-tight bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">PRUTHVIRAJ PATIL</span>
+                        <span class="block text-[10px] text-brand-spring font-mono font-semibold tracking-widest uppercase">Java Backend Architect</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation Menu -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                    <a href="#about" class="text-slate-300 hover:text-brand-spring transition-colors duration-200">About</a>
+                    <a href="#skills" class="text-slate-300 hover:text-brand-spring transition-colors duration-200">Skills Hub</a>
+                    <a href="#simulator" class="text-slate-300 hover:text-brand-spring transition-colors duration-200 flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-brand-spring animate-pulse"></span>
+                        Saga Playground
+                    </a>
+                    <a href="#experience" class="text-slate-300 hover:text-brand-spring transition-colors duration-200">Experience</a>
+                    <a href="#projects" class="text-slate-300 hover:text-brand-spring transition-colors duration-200">Projects</a>
+                    <a href="#terminal" class="text-slate-300 hover:text-brand-spring transition-colors duration-200 font-mono text-xs bg-slate-900 px-2.5 py-1 rounded border border-slate-700/80 hover:border-brand-spring">
+                        sh_ terminal
+                    </a>
+                </nav>
+
+                <!-- Actions / Resume Download -->
+                <div class="hidden lg:flex items-center space-x-4">
+                    <a href="#contact" class="px-5 py-2.5 rounded-lg bg-brand-accent hover:bg-indigo-500 font-semibold text-sm transition-all duration-300 hover:-translate-y-0.5 shadow-lg shadow-indigo-600/30">
+                        Get In Touch <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-darkBg/95 border-b border-slate-800 px-4 py-6 space-y-4 absolute w-full left-0 backdrop-blur-lg">
+            <a href="#about" class="block text-slate-300 hover:text-brand-spring text-base font-medium">About</a>
+            <a href="#skills" class="block text-slate-300 hover:text-brand-spring text-base font-medium">Skills Hub</a>
+            <a href="#simulator" class="block text-slate-300 hover:text-brand-spring text-base font-medium">Saga System Simulation</a>
+            <a href="#experience" class="block text-slate-300 hover:text-brand-spring text-base font-medium">Experience</a>
+            <a href="#projects" class="block text-slate-300 hover:text-brand-spring text-base font-medium">Projects</a>
+            <a href="#terminal" class="block font-mono text-sm text-brand-spring bg-slate-900 p-2 rounded">API Console Terminal</a>
+            <div class="pt-4 border-t border-slate-800">
+                <a href="#contact" class="block text-center px-4 py-3 rounded-lg bg-brand-accent hover:bg-indigo-500 font-semibold text-sm transition-all shadow-lg shadow-indigo-600/30">
+                    Get In Touch
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative pt-32 pb-20 md:pt-44 md:pb-32 overflow-hidden bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-slate-900/40 via-brand-darkBg to-brand-darkBg">
+        
+        <!-- Animated Background Mesh Grid -->
+        <div class="absolute inset-0 z-0 opacity-[0.03] bg-[linear-gradient(to_right,#808080_1px,transparent_1px),linear-gradient(to_bottom,#808080_1px,transparent_1px)] bg-[size:32px_32px]"></div>
+        
+        <!-- Glowing Ambient Lights -->
+        <div class="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-brand-spring/10 rounded-full blur-[120px] pointer-events-none animate-pulse-slow"></div>
+        <div class="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-96 h-96 bg-brand-accent/15 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Hand Text Introduction -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 bg-slate-900/80 border border-slate-800 rounded-full px-4 py-1.5 text-xs text-brand-spring font-mono">
+                        <span class="w-2 h-2 rounded-full bg-brand-spring animate-ping"></span>
+                        <span>Available for Full-Time Roles | Kolhapur & Remote</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-none">
+                        Building Scalable <br class="hidden sm:inline">
+                        <span class="bg-gradient-to-r from-brand-spring via-teal-400 to-indigo-400 bg-clip-text text-transparent">Enterprise Backends</span> <br>
+                        With Java 21 & Spring.
+                    </h1>
+
+                    <p class="text-lg text-slate-400 max-w-2xl mx-auto lg:mx-0">
+                        Hi, I'm <strong class="text-white">Pruthviraj Patil</strong>. A Backend Engineer specialized in 
+                        high-performance Microservices architecture, Spring Cloud ecosystem, automated Saga transaction flows, secure authentication (JWT/RBAC), and low-latency API optimizations.
+                    </p>
+
+                    <!-- Interactive Quick Stats Banner -->
+                    <div class="grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 pt-4 text-center lg:text-left">
+                        <div class="border-l-2 border-brand-spring pl-3">
+                            <h3 class="text-2xl font-bold font-mono">1.8+</h3>
+                            <p class="text-xs text-slate-400 uppercase tracking-widest">Years Exp</p>
+                        </div>
+                        <div class="border-l-2 border-indigo-400 pl-3">
+                            <h3 class="text-2xl font-bold font-mono">35%</h3>
+                            <p class="text-xs text-slate-400 uppercase tracking-widest">API Latency Cut</p>
+                        </div>
+                        <div class="border-l-2 border-teal-400 pl-3">
+                            <h3 class="text-2xl font-bold font-mono">200+</h3>
+                            <p class="text-xs text-slate-400 uppercase tracking-widest">Endpoints Deployed</p>
+                        </div>
+                    </div>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-6">
+                        <a href="#simulator" class="w-full sm:w-auto text-center px-8 py-4 rounded-xl bg-brand-spring text-slate-950 font-bold hover:bg-emerald-400 transition-all duration-300 shadow-lg shadow-emerald-400/20 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-play"></i> Watch System Simulator
+                        </a>
+                        <a href="#terminal" class="w-full sm:w-auto text-center px-6 py-4 rounded-xl bg-slate-900 text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-800 hover:border-slate-700 transition-all font-mono text-sm flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-terminal text-brand-spring"></i> Launch CLI Terminal
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Hand Visual Feature: Virtual Microservice Topology Panel -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative bg-slate-900/60 border border-slate-800/80 rounded-2xl p-6 backdrop-blur-md shadow-2xl animate-glow-slow">
+                        
+                        <!-- Panel Header -->
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-4">
+                            <div class="flex items-center space-x-2">
+                                <span class="h-3 w-3 rounded-full bg-red-500"></span>
+                                <span class="h-3 w-3 rounded-full bg-yellow-500"></span>
+                                <span class="h-3 w-3 rounded-full bg-green-500"></span>
+                            </div>
+                            <span class="text-xs font-mono text-slate-400 bg-slate-950 px-2.5 py-1 rounded border border-slate-800 flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-brand-spring animate-pulse"></span>
+                                spring-cloud-eureka:8761
+                            </span>
+                        </div>
+
+                        <!-- Mini Visual Microservice Topology Preview -->
+                        <div class="space-y-4">
+                            <!-- Discovery Gateway node -->
+                            <div class="bg-slate-950 border border-slate-800 p-3 rounded-xl flex items-center justify-between shadow-sm">
+                                <div class="flex items-center space-x-3">
+                                    <div class="bg-brand-accent/20 text-brand-accent h-8 w-8 rounded-lg flex items-center justify-center">
+                                        <i class="fa-solid fa-shield-halved text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-xs font-bold font-mono">spring-api-gateway</h4>
+                                        <p class="text-[10px] text-slate-500">Routing & Security (JWT)</p>
+                                    </div>
+                                </div>
+                                <span class="text-[10px] bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded border border-emerald-500/20 font-mono">UP</span>
+                            </div>
+
+                            <!-- Kafka & DB flow line decoration -->
+                            <div class="flex justify-center my-1">
+                                <div class="h-6 w-0.5 bg-gradient-to-b from-brand-accent to-brand-spring relative">
+                                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 bg-white rounded-full animate-ping"></div>
+                                </div>
+                            </div>
+
+                            <!-- E-commerce Core Service node -->
+                            <div class="bg-slate-950 border border-slate-800 p-3 rounded-xl flex items-center justify-between shadow-sm">
+                                <div class="flex items-center space-x-3">
+                                    <div class="bg-brand-spring/20 text-brand-spring h-8 w-8 rounded-lg flex items-center justify-center">
+                                        <i class="fa-solid fa-gears text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-xs font-bold font-mono">order-service:v21</h4>
+                                        <p class="text-[10px] text-slate-500">Saga Event Orchestration</p>
+                                    </div>
+                                </div>
+                                <span class="text-[10px] bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded border border-emerald-500/20 font-mono">ACTIVE</span>
+                            </div>
+
+                            <!-- Microservice metrics -->
+                            <div class="grid grid-cols-2 gap-3 pt-2">
+                                <div class="bg-slate-950/80 border border-slate-800 p-3 rounded-lg text-center">
+                                    <p class="text-[10px] text-slate-400 font-mono uppercase">Avg DB Query Latency</p>
+                                    <p class="text-lg font-mono font-bold text-brand-spring mt-1">1.2ms</p>
+                                </div>
+                                <div class="bg-slate-950/80 border border-slate-800 p-3 rounded-lg text-center">
+                                    <p class="text-[10px] text-slate-400 font-mono uppercase">Redis Cache Hitrate</p>
+                                    <p class="text-lg font-mono font-bold text-brand-accent mt-1">94.8%</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Microservice overlay visual tags -->
+                        <div class="absolute -bottom-4 -left-4 bg-slate-950 border border-slate-800 px-3 py-2 rounded-lg flex items-center gap-2 text-xs font-mono shadow-xl">
+                            <span class="text-brand-java"><i class="fa-brands fa-java text-sm"></i></span>
+                            <span>Java 21 Engine</span>
+                        </div>
+                        <div class="absolute -top-4 -right-4 bg-slate-950 border border-slate-800 px-3 py-2 rounded-lg flex items-center gap-2 text-xs font-mono shadow-xl">
+                            <span class="text-sky-400"><i class="fa-brands fa-docker text-sm"></i></span>
+                            <span>Docker Stack</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile & Overview Section -->
+    <section id="about" class="py-20 bg-slate-950/50 border-t border-b border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Short Bio Card -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="text-xs font-mono text-brand-spring uppercase tracking-widest font-bold">Profile Overview</div>
+                    <h2 class="text-3xl font-bold tracking-tight">Full-Stack Backend Developer with a Passion for Performance</h2>
+                    
+                    <p class="text-slate-400 leading-relaxed">
+                        I am a dedicated Backend Developer with **1 year and 8 months** of hands-on professional experience building enterprise REST APIs, containerized architectures, and event-driven transaction mechanisms. 
+                    </p>
+                    <p class="text-slate-400 leading-relaxed">
+                        From securing platforms with multi-level Role-Based Access Controls (RBAC) & OAuth 2.0 to automating event notifications and building real-time dashboard analytics, I aim to create reliable systems that never break.
+                    </p>
+
+                    <!-- Profile metadata bullet points -->
+                    <div class="space-y-3 pt-2 text-sm font-mono text-slate-300">
+                        <div class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-location-dot text-brand-spring"></i>
+                            <span>Based in Kolhapur, Maharashtra, India</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-graduation-cap text-indigo-400"></i>
+                            <span>MCA Post Graduate (CGPA 7.29)</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-language text-teal-400"></i>
+                            <span>Fluent in English, Hindi, and Marathi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats and Strengths Grid -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- Card 1 -->
+                    <div class="bg-slate-900 border border-slate-800/80 p-6 rounded-2xl hover:border-brand-spring/50 transition-all duration-300 group">
+                        <div class="h-10 w-10 bg-brand-spring/10 text-brand-spring rounded-lg flex items-center justify-center text-lg mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <h4 class="font-bold text-lg mb-2">Microservices Architecture</h4>
+                        <p class="text-sm text-slate-400">
+                            Expertise in Spring Cloud ecosystem, including Service Registry (Eureka), Cloud Gateway, distributed transactions via Saga patterns, and Kafka brokers.
+                        </p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="bg-slate-900 border border-slate-800/80 p-6 rounded-2xl hover:border-brand-accent/50 transition-all duration-300 group">
+                        <div class="h-10 w-10 bg-brand-accent/10 text-brand-accent rounded-lg flex items-center justify-center text-lg mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-database"></i>
+                        </div>
+                        <h4 class="font-bold text-lg mb-2">Database & Caching Tuning</h4>
+                        <p class="text-sm text-slate-400">
+                            Proven experience eliminating Hibernate N+1 query patterns, managing compound index layouts in SQL (MySQL/PostgreSQL), and caching with Redis.
+                        </p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="bg-slate-900 border border-slate-800/80 p-6 rounded-2xl hover:border-indigo-400/50 transition-all duration-300 group">
+                        <div class="h-10 w-10 bg-indigo-500/10 text-indigo-400 rounded-lg flex items-center justify-center text-lg mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-key"></i>
+                        </div>
+                        <h4 class="font-bold text-lg mb-2">Granular Security (RBAC)</h4>
+                        <p class="text-sm text-slate-400">
+                            Implementing advanced security filter chains via Spring Security, configuring JWT tokens, refresh tokens, and strict role permission gates.
+                        </p>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="bg-slate-900 border border-slate-800/80 p-6 rounded-2xl hover:border-teal-400/50 transition-all duration-300 group">
+                        <div class="h-10 w-10 bg-teal-500/10 text-teal-400 rounded-lg flex items-center justify-center text-lg mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <h4 class="font-bold text-lg mb-2">AI Integration</h4>
+                        <p class="text-sm text-slate-400">
+                            Familiarity running localized large language models (Ollama AI) to parse customer usage data and dynamically generate analytical business insights.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Skills Hub Section -->
+    <section id="skills" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-mono text-brand-spring uppercase tracking-widest font-bold">Skills Matrix</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Comprehensive Technical Toolkit</h2>
+                <p class="text-slate-400 mt-3">Filter my specialized skills by tech domain using the interactive categories below.</p>
+            </div>
+
+            <!-- Domain Filtering Tabs -->
+            <div class="flex flex-wrap items-center justify-center gap-2 mb-10">
+                <button onclick="filterSkills('all')" class="skill-tab active px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg border border-slate-800 bg-slate-900 text-brand-spring hover:border-slate-700 transition-all">
+                    All Skills
+                </button>
+                <button onclick="filterSkills('languages')" class="skill-tab px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg border border-slate-800 text-slate-400 hover:text-white hover:border-slate-700 transition-all">
+                    Languages
+                </button>
+                <button onclick="filterSkills('frameworks')" class="skill-tab px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg border border-slate-800 text-slate-400 hover:text-white hover:border-slate-700 transition-all">
+                    Frameworks
+                </button>
+                <button onclick="filterSkills('databases')" class="skill-tab px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg border border-slate-800 text-slate-400 hover:text-white hover:border-slate-700 transition-all">
+                    Databases
+                </button>
+                <button onclick="filterSkills('devops')" class="skill-tab px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg border border-slate-800 text-slate-400 hover:text-white hover:border-slate-700 transition-all">
+                    DevOps & Cloud
+                </button>
+                <button onclick="filterSkills('architecture')" class="skill-tab px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg border border-slate-800 text-slate-400 hover:text-white hover:border-slate-700 transition-all">
+                    Security & Design
+                </button>
+            </div>
+
+            <!-- Skills Grid -->
+            <div id="skills-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                
+                <!-- Java 21/17 -->
+                <div class="skill-card bg-slate-900 border border-slate-800/80 p-4 rounded-xl flex items-center space-x-3" data-category="languages">
+                    <div class="text-2xl text-orange-500"><i class="fa-brands fa-java"></i></div>
+                    <div>
+                        <h4 class="font-bold text-sm">Java (21/17)</h4>
+                        <span class="text-[10px] text-slate-500">Language</span>
+                    </div>
+                </div>
+
+                <!-- Python -->
+                <div class="skill-card bg-slate-900 border border-slate-800/80 p-4 rounded-xl flex items-center space-x-3" data-category="languages">
+                    <div class="text-2xl text-blue-400"><i class="fa-brands fa-python"></i></div>
+                    <div>
+                        <h4 class="font-bold text-sm">Python</h4>
+                        <span class="text-[10px] text-slate-500">Scripting</span>
+                    </div>
+                </div>
+
+                <!-- SQL -->
+                <div class="skill-card bg-slate-900 border border-slate-800/80 p-4 rounded-xl flex items-center space-x-3" data-category="languages">
+                    <div class="text-2xl text-cyan-400"><i class="fa-solid fa-database"></i></div>
+                    <div>
+                        <h4 class="font-bold text-sm">SQL</h4>
+                        <span class="text-[10px] text-slate-500">Querying</span>
+                    </div>
+                </div>
+
+                <!-- Spring Boot -->
+                <div class="skill-card bg-slate-900 border border-slate-800/80 p-4 rounded-xl flex items-center space-x-3" data-category="frameworks">
+                    <div class="text-2xl text-brand-spring"><i class="fa-solid fa-leaf"></i></div>
+                    <div>
+                        <h4 class="font-bold text-sm">Spring Boot</h4>
+                        <span class="text-[10px] text-slate-500">Framework</span>
+                    </div>
+                </div>
+
+                <!-- Spring Cloud -->
+                <div class="skill-card bg-slate-900 border border-slate-800/80 p-4 rounded-xl flex items-center space-x-3" data-category="frameworks">
+                    <div class="text-2xl text-sky-400"><i class="fa-solid fa-cloud"></i></div>
+                    <div>
+                        <h4 class="font-bold text-sm">Spring Cloud</h4>
+                        <span class="text-[10px] text-slate-500">Microservices</span>
+                    </div>
+                </div>
+
+                <!-- Spring Security -->
+                <div class="skill-card bg-slate-900 border border-slate-800/80 p-4 rounded-xl flex items-center space-x-3" data-category="frameworks">
+                    <div class="text-2xl text-rose-400"><i class="fa-solid fa-user-shield"></i></div>
+                    <div>
+                        <h4 class="font-bold text-sm">Spring Security</h4>
+                        <span class="text-[10px] text-slate-500">Authentication</span>
+                    </div>
+                </div>
+
+                <!-- Hibernate / JPA -->
+                <div class="skill-card bg-slate-900 border border-slate-800/80 p-4 rounded-xl flex items-center space-x-3" data-category="frameworks">
+                    <div class="text-2xl text-amber-500"><i class="fa-solid fa-link"></i></div>
+                    <div>
+                        <h4 class="font-bold text-sm">Hibernate JPA</h4>
+                        <span class="text-[10px] text-slate-500">ORM Mapping</span>
+                    </div>
+                </div>
+
+                <!-- React JS -->
+                <div class="skill-card bg-slate-900 border border-slate-800/80 p-4 rounded-xl flex items-center space-x-3" data-category="frameworks">
+                    <div class="text-2xl text-cyan-400"><i class="fa-brands fa-react"></i></div>
+                    <div>
+                        <h4 class="font-bold text-sm">React.js</h4>
+                        <span class="text-[10px] text-slate-500">UI / Frontend</span>
+                    </div>
+                </div>
+
+                <!-- PostgreSQL -->
+                <div class="skill-card bg-slate-900 border border-slate-800/80 p-4 rounded-xl flex items-center space-x-3" data-category="databases">
+                    <div class="text-2xl text-indigo-400"><i class="fa-solid fa-database"></i></div>
+                    <div>
+                        <h4 class="font-bold text-sm">PostgreSQL</h4>
+                        <span class="text-[10px] text-slate-500">Relational DB</span>
+                    </div>
+                </div>
+
+                <!-- MySQL -->
+                <div class="skill-card bg-slate-900 border border-slate-800/80 p-4 rounded-xl flex items-center space-x-3" data-category="databases">
+                    <div class="text-2xl text-blue-500"><i class="fa-solid fa-server"></i></div>
+                    <div>
+                        <h4 class="font-bold text-sm">MySQL</h4>
+                        <span class="text-[10px] text-slate-500">Relational DB</span>
+                    </div>
+                </div>
+
+                <!-- Redis -->
+                <div class="skill-card bg-slate-900 border border-slate-800/80 p-4 rounded-xl flex items-center space-x-3" data-category="databases">
+                    <div class="text-2xl text-red-500"><i class="fa-solid fa-bolt-lightning"></i></div>
+                    <div>
+                        <h4 class="font-bold text-sm">Redis Cache</h4>
+                        <span class="text-[10px] text-slate-500">In-Memory Cache</span>
+                    </div>
+                </div>
+
+                <!-- Apache Kafka -->
+                <div class="skill-card bg-slate-900 border border-slate-800/80 p-4 rounded-xl flex items-center space-x-3" data-category="databases">
+                    <div class="text-2xl text-slate-300"><i class="fa-solid fa-envelope-open-text"></i></div>
+                    <div>
+                        <h4 class="font-bold text-sm">Apache Kafka</h4>
+                        <span class="text-[10px] text-slate-500">Message Broker</span>
+                    </div>
+                </div>
+
+                <!-- Docker -->
+                <div class="skill-card bg-slate-900 border border-slate-800/80 p-4 rounded-xl flex items-center space-x-3" data-category="devops">
+                    <div class="text-2xl text-sky-500"><i class="fa-brands fa-docker"></i></div>
+                    <div>
+                        <h4 class="font-bold text-sm">Docker</h4>
+                        <span class="text-[10px] text-slate-500">Containers</span>
+                    </div>
+                </div>
+
+                <!-- AWS -->
+                <div class="skill-card bg-slate-900 border border-slate-800/80 p-4 rounded-xl flex items-center space-x-3" data-category="devops">
+                    <div class="text-2xl text-amber-500"><i class="fa-brands fa-aws"></i></div>
+                    <div>
+                        <h4 class="font-bold text-sm">AWS EC2</h4>
+                        <span class="text-[10px] text-slate-500">Cloud Host</span>
+                    </div>
+                </div>
+
+                <!-- Jenkins -->
+                <div class="skill-card bg-slate-900 border border-slate-800/80 p-4 rounded-xl flex items-center space-x-3" data-category="devops">
+                    <div class="text-2xl text-red-400"><i class="fa-brands fa-jenkins"></i></div>
+                    <div>
+                        <h4 class="font-bold text-sm">Jenkins CI/CD</h4>
+                        <span class="text-[10px] text-slate-500">Pipeline Automation</span>
+                    </div>
+                </div>
+
+                <!-- Git/GitHub -->
+                <div class="skill-card bg-slate-900 border border-slate-800/80 p-4 rounded-xl flex items-center space-x-3" data-category="devops">
+                    <div class="text-2xl text-slate-400"><i class="fa-brands fa-github"></i></div>
+                    <div>
+                        <h4 class="font-bold text-sm">Git & GitHub</h4>
+                        <span class="text-[10px] text-slate-500">Version Control</span>
+                    </div>
+                </div>
+
+                <!-- JWT & OAuth -->
+                <div class="skill-card bg-slate-900 border border-slate-800/80 p-4 rounded-xl flex items-center space-x-3" data-category="architecture">
+                    <div class="text-2xl text-emerald-400"><i class="fa-solid fa-shield"></i></div>
+                    <div>
+                        <h4 class="font-bold text-sm">JWT & OAuth 2.0</h4>
+                        <span class="text-[10px] text-slate-500">API Security</span>
+                    </div>
+                </div>
+
+                <!-- Microservices Design -->
+                <div class="skill-card bg-slate-900 border border-slate-800/80 p-4 rounded-xl flex items-center space-x-3" data-category="architecture">
+                    <div class="text-2xl text-purple-400"><i class="fa-solid fa-network-wired"></i></div>
+                    <div>
+                        <h4 class="font-bold text-sm">Saga Pattern</h4>
+                        <span class="text-[10px] text-slate-500">Distributed Tx</span>
+                    </div>
+                </div>
+
+                <!-- JUnit & Mockito -->
+                <!-- <div class="skill-card bg-slate-900 border border-slate-800/80 p-4 rounded-xl flex items-center space-x-3" data-category="architecture">
+                    <div class="text-2xl text-indigo-400"><i class="fa-solid fa-check-double"></i></div>
+                    <div>
+                        <h4 class="font-bold text-sm">JUnit & Mockito</h4>
+                        <span class="text-[10px] text-slate-500">Testing (>80% Cov)</span>
+                    </div>
+                </div> -->
+
+                <!-- Swagger / OpenAPI -->
+                <div class="skill-card bg-slate-900 border border-slate-800/80 p-4 rounded-xl flex items-center space-x-3" data-category="architecture">
+                    <div class="text-2xl text-brand-spring"><i class="fa-solid fa-book"></i></div>
+                    <div>
+                        <h4 class="font-bold text-sm">Swagger / OpenAPI</h4>
+                        <span class="text-[10px] text-slate-500">Contract Docs</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Saga Orchestrator Simulation Playground -->
+    <section id="simulator" class="py-20 bg-slate-950/40 border-t border-b border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-mono text-brand-spring uppercase tracking-widest font-bold">Project Architecture Sandbox</span>
+                <h2 class="text-3xl font-extrabold mt-2">Live Microservice Event Flow Playground</h2>
+                <p class="text-slate-400 text-sm mt-2">
+                    Directly inspired by my **E-Commerce Microservices Platform**. Trigger a Saga-orchestrated order event and watch how Spring Cloud Gateway, Kafka, and individual microservices collaborate seamlessly.
+                </p>
+            </div>
+
+            <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 md:p-10 shadow-2xl relative overflow-hidden">
+                <div class="absolute -right-32 -top-32 w-96 h-96 bg-brand-accent/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+                <!-- Simulation Controls Header -->
+                <div class="flex flex-col md:flex-row items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+                    <div>
+                        <h3 class="text-lg font-bold">Saga Transaction: <span class="font-mono text-brand-spring">Order Creation Flow</span></h3>
+                        <p class="text-xs text-slate-400">Illustrating distributed database consistency and messaging pipelines.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="triggerSagaSimulation()" id="simulate-btn" class="px-5 py-3 rounded-xl bg-brand-spring text-slate-950 font-bold hover:bg-emerald-400 transition-all shadow-md shadow-brand-spring/20 flex items-center gap-2">
+                            <i class="fa-solid fa-play"></i> Trigger Saga Event
+                        </button>
+                        <button onclick="resetSagaSimulation()" class="px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-400 hover:text-white transition-all text-xs font-mono">
+                            Reset Flow
+                        </button>
+                    </div>
+                </div>
+
+                <!-- The Interactive Topology Visualizer Canvas Area -->
+                <div class="grid grid-cols-1 lg:grid-cols-4 gap-8 relative items-stretch">
+                    
+                    <!-- Core Steps Info Pane (Left) -->
+                    <div class="lg:col-span-1 bg-slate-950/80 border border-slate-800 p-5 rounded-2xl flex flex-col justify-between">
+                        <div>
+                            <span class="text-[10px] font-mono text-slate-500 uppercase tracking-widest font-bold block mb-3">Live Log Streams</span>
+                            <div id="saga-logs" class="space-y-3 font-mono text-xs max-h-64 overflow-y-auto pr-1">
+                                <div class="text-slate-500">> System Ready to Orchestrate...</div>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-800/80">
+                            <div class="flex items-center gap-2">
+                                <div class="w-3 h-3 bg-indigo-500 rounded-full animate-pulse"></div>
+                                <span class="text-xs text-slate-400 font-mono">Gateway Status: Online</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Topology Architecture Visualization (Right/Center) -->
+                    <div class="lg:col-span-3 bg-slate-950 border border-slate-800/80 rounded-2xl p-6 flex flex-col justify-center min-h-[350px]">
+                        
+                        <!-- Topology Nodes Container -->
+                        <div class="grid grid-cols-3 gap-y-12 gap-x-4 md:gap-x-12 relative">
+                            
+                            <!-- 1. API GATEWAY -->
+                            <div id="node-gateway" class="bg-slate-900 border border-slate-800 p-4 rounded-xl text-center relative transition-all duration-300">
+                                <div class="h-10 w-10 mx-auto bg-slate-950 rounded-lg flex items-center justify-center text-brand-accent mb-2">
+                                    <i class="fa-solid fa-key"></i>
+                                </div>
+                                <h4 class="text-xs font-bold font-mono">API Gateway</h4>
+                                <p class="text-[10px] text-slate-500 mt-1">Authenticates JWT</p>
+                                <!-- Arrow connection indicator -->
+                                <div class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-full hidden md:block z-20">
+                                    <i class="fa-solid fa-arrow-right-long text-slate-700 font-bold text-xl" id="arrow-gateway-order"></i>
+                                </div>
+                            </div>
+
+                            <!-- 2. ORDER MICROSERVICE -->
+                            <div id="node-order" class="bg-slate-900 border border-slate-800 p-4 rounded-xl text-center relative transition-all duration-300">
+                                <div class="h-10 w-10 mx-auto bg-slate-950 rounded-lg flex items-center justify-center text-brand-spring mb-2">
+                                    <i class="fa-solid fa-cart-shopping"></i>
+                                </div>
+                                <h4 class="text-xs font-bold font-mono">Order Service</h4>
+                                <p class="text-[10px] text-slate-500 mt-1">Creates Pending Db</p>
+                                <!-- Arrow connection indicator -->
+                                <div class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-full hidden md:block z-20">
+                                    <i class="fa-solid fa-arrow-right-long text-slate-700 font-bold text-xl" id="arrow-order-kafka"></i>
+                                </div>
+                            </div>
+
+                            <!-- 3. APACHE KAFKA BUS -->
+                            <div id="node-kafka" class="bg-slate-900 border border-slate-800 p-4 rounded-xl text-center relative transition-all duration-300">
+                                <div class="h-10 w-10 mx-auto bg-slate-950 rounded-lg flex items-center justify-center text-orange-400 mb-2">
+                                    <i class="fa-solid fa-envelope-open-text"></i>
+                                </div>
+                                <h4 class="text-xs font-bold font-mono">Kafka Event Broker</h4>
+                                <p class="text-[10px] text-slate-500 mt-1">Publishes 'OrderPlaced'</p>
+                            </div>
+
+                            <!-- 4. INVENTORY MICROSERVICE -->
+                            <div id="node-inventory" class="bg-slate-900 border border-slate-800 p-4 rounded-xl text-center relative transition-all duration-300">
+                                <div class="h-10 w-10 mx-auto bg-slate-950 rounded-lg flex items-center justify-center text-teal-400 mb-2">
+                                    <i class="fa-solid fa-warehouse"></i>
+                                </div>
+                                <h4 class="text-xs font-bold font-mono">Inventory Service</h4>
+                                <p class="text-[10px] text-slate-500 mt-1">Deducts Catalog stock</p>
+                            </div>
+
+                            <!-- 5. REDIS HOT-PATH CACHE -->
+                            <div id="node-redis" class="bg-slate-900 border border-slate-800 p-4 rounded-xl text-center relative transition-all duration-300">
+                                <div class="h-10 w-10 mx-auto bg-slate-950 rounded-lg flex items-center justify-center text-rose-500 mb-2">
+                                    <i class="fa-solid fa-bolt"></i>
+                                </div>
+                                <h4 class="text-xs font-bold font-mono">Redis Hot-Path Cache</h4>
+                                <p class="text-[10px] text-slate-500 mt-1">Invalidates Stock Cache</p>
+                            </div>
+
+                            <!-- 6. NOTIFICATION MICROSERVICE -->
+                            <div id="node-notification" class="bg-slate-900 border border-slate-800 p-4 rounded-xl text-center relative transition-all duration-300">
+                                <div class="h-10 w-10 mx-auto bg-slate-950 rounded-lg flex items-center justify-center text-pink-400 mb-2">
+                                    <i class="fa-solid fa-bell"></i>
+                                </div>
+                                <h4 class="text-xs font-bold font-mono">WhatsApp/Email Msg</h4>
+                                <p class="text-[10px] text-slate-500 mt-1">Triggers delivery updates</p>
+                            </div>
+
+                        </div>
+
+                        <!-- System metrics dashboard visual -->
+                        <div class="mt-8 pt-6 border-t border-slate-800 flex flex-wrap justify-between items-center text-xs font-mono text-slate-400 gap-4">
+                            <div><i class="fa-solid fa-server mr-2 text-brand-spring"></i> AWS RDS (PostgreSQL) Master Instance: <span class="text-emerald-400">Stable</span></div>
+                            <div><i class="fa-solid fa-microchip mr-2 text-brand-accent"></i> Eureka Peers Connected: <span class="text-brand-accent">2/2</span></div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Timeline Section -->
+    <section id="experience" class="py-20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-xs font-mono text-brand-spring uppercase tracking-widest font-bold">Career Timeline</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Professional Work History</h2>
+            </div>
+
+            <div class="relative border-l-2 border-slate-800 pl-6 sm:pl-10 space-y-12">
+                
+                <!-- Present Role Code Crafter Services -->
+                <div class="relative">
+                    <!-- Timeline circle node -->
+                    <div class="absolute -left-[31px] sm:-left-[47px] top-1.5 bg-brand-spring border-4 border-brand-darkBg h-6 w-6 rounded-full flex items-center justify-center shadow"></div>
+                    
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl relative hover:border-brand-spring/40 transition-all">
+                        <span class="absolute right-4 top-4 text-xs font-mono text-brand-spring bg-brand-spring/10 border border-brand-spring/20 px-2.5 py-1 rounded-full uppercase">Current</span>
+                        <div class="flex flex-wrap items-center gap-3 mb-2">
+                            <h3 class="text-xl font-bold">Java Backend Developer</h3>
+                            <span class="text-slate-400">•</span>
+                            <span class="text-slate-300 font-semibold text-sm">Code Crafter Services, Kolhapur</span>
+                        </div>
+                        <div class="text-xs text-slate-500 font-mono mb-4">Nov 2023 - Present (Internship converted to Full-Time)</div>
+
+                        <!-- Highlights Bullet Points -->
+                        <ul class="space-y-3.5 text-slate-400 text-sm list-none pl-0">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-brand-spring mt-1 text-[10px]"><i class="fa-solid fa-chevron-right"></i></span>
+                                <span>Designed and delivered scalable backend services using <strong>Java 21, Spring Boot, Hibernate JPA</strong>, and MySQL following strict SOLID principles.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-brand-spring mt-1 text-[10px]"><i class="fa-solid fa-chevron-right"></i></span>
+                                <span>Developed and optimized REST APIs with secure JWT-based authentication and granular Role-Based Access Controls (RBAC).</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-brand-spring mt-1 text-[10px]"><i class="fa-solid fa-chevron-right"></i></span>
+                                <span><strong>Improved average API latency by 35%</strong> by analyzing database indexes, eliminating Hibernate N+1 queries, and implementing Redis caching on frequent access routes.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-brand-spring mt-1 text-[10px]"><i class="fa-solid fa-chevron-right"></i></span>
+                                <span>Containerized applications utilizing <strong>Docker & Docker Compose</strong>, and configured Jenkins pipelines for automated continuous integration (CI/CD).</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-brand-spring mt-1 text-[10px]"><i class="fa-solid fa-chevron-right"></i></span>
+                                <span>Authored highly performant SQL routines (including compound joins, window functions, and procedures) while maintaining <strong>&gt;80% code testing coverage</strong> via JUnit & Mockito.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Education Milestone -->
+                <div class="relative">
+                    <!-- Timeline circle node -->
+                    <div class="absolute -left-[31px] sm:-left-[47px] top-1.5 bg-indigo-500 border-4 border-brand-darkBg h-6 w-6 rounded-full flex items-center justify-center shadow"></div>
+                    
+                    <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-6 shadow relative">
+                        <div class="flex flex-wrap items-center gap-3 mb-1">
+                            <h3 class="text-lg font-bold">Master of Computer Applications (MCA)</h3>
+                        </div>
+                        <div class="text-xs text-slate-400 font-mono mb-2">D.Y. Patil Agriculture and Technical University, Talsande</div>
+                        <div class="text-xs text-slate-500 font-mono">Sep 2022 - Aug 2024 | CGPA: 7.29</div>
+                    </div>
+                </div>
+
+                <!-- Education Milestone 2 -->
+                <div class="relative">
+                    <!-- Timeline circle node -->
+                    <div class="absolute -left-[31px] sm:-left-[47px] top-1.5 bg-indigo-500 border-4 border-brand-darkBg h-6 w-6 rounded-full flex items-center justify-center shadow"></div>
+                    
+                    <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-6 shadow relative">
+                        <div class="flex flex-wrap items-center gap-3 mb-1">
+                            <h3 class="text-lg font-bold">Bachelor of Science (B.Sc)</h3>
+                        </div>
+                        <div class="text-xs text-slate-400 font-mono mb-2">Yashwantrao Chavan Warana Mahavidyalaya, Warananagar</div>
+                        <div class="text-xs text-slate-500 font-mono">Jul 2018 - Feb 2021 | Aggregate: 69.24%</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-slate-950/50 border-t border-b border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs font-mono text-brand-spring uppercase tracking-widest font-bold">Enterprise Codebases</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Core Projects Built</h2>
+                <p class="text-slate-400 text-sm mt-2">Detailed view of large-scale backend systems featuring high scalability and secure operations.</p>
+            </div>
+
+            <!-- Grid Layout -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Project 1: E-Commerce Microservices -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between hover:border-brand-spring/50 transition-all duration-300">
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl text-brand-spring"><i class="fa-solid fa-network-wired"></i></span>
+                            <span class="text-[10px] font-mono text-indigo-400 bg-indigo-400/10 px-2 py-1 rounded uppercase font-bold border border-indigo-400/20">Microservices Architecture</span>
+                        </div>
+                        <h3 class="text-xl font-bold">E-Commerce Microservices Platform</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            A highly robust platform comprising 8 decoupled microservices (Auth, Order, Cart, Inventory, Notification, Payment, Product, AI) running on Domain-Driven principles. Uses Kafka for events, Redis for performance, and Spring Cloud Gateway routing.
+                        </p>
+                        <!-- Tech Tags -->
+                        <div class="flex flex-wrap gap-1.5 pt-2">
+                            <span class="text-[10px] font-mono bg-slate-950 text-slate-300 px-2.5 py-1 rounded">Java 21</span>
+                            <span class="text-[10px] font-mono bg-slate-950 text-slate-300 px-2.5 py-1 rounded">Spring Cloud</span>
+                            <span class="text-[10px] font-mono bg-slate-950 text-slate-300 px-2.5 py-1 rounded">Kafka</span>
+                            <span class="text-[10px] font-mono bg-slate-950 text-slate-300 px-2.5 py-1 rounded">Ollama AI</span>
+                            <span class="text-[10px] font-mono bg-slate-950 text-slate-300 px-2.5 py-1 rounded">Docker</span>
+                        </div>
+                    </div>
+                    <div class="p-6 border-t border-slate-800 bg-slate-950/40 flex items-center justify-between">
+                        <button onclick="openProjectModal('ecommerce')" class="text-xs font-bold font-mono text-brand-spring hover:text-emerald-400 transition-colors flex items-center gap-1">
+                            <i class="fa-solid fa-code-branch"></i> View API Spec & Architecture
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 2: ERP System -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between hover:border-brand-accent/50 transition-all duration-300">
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl text-brand-accent"><i class="fa-solid fa-gears"></i></span>
+                            <span class="text-[10px] font-mono text-brand-spring bg-brand-spring/10 px-2 py-1 rounded uppercase font-bold border border-brand-spring/20">Enterprise SaaS</span>
+                        </div>
+                        <h3 class="text-xl font-bold">Enterprise Resource ERP Platform</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Designed a central ERP combining CRM, Inventory management, and employee HRMS modules. Deployed custom role-based access controllers (RBAC), built precise geo-location attendance check-ins, and reduced dashboard loading times by 45%.
+                        </p>
+                        <!-- Tech Tags -->
+                        <div class="flex flex-wrap gap-1.5 pt-2">
+                            <span class="text-[10px] font-mono bg-slate-950 text-slate-300 px-2.5 py-1 rounded">Spring Security</span>
+                            <span class="text-[10px] font-mono bg-slate-950 text-slate-300 px-2.5 py-1 rounded">React.js</span>
+                            <span class="text-[10px] font-mono bg-slate-950 text-slate-300 px-2.5 py-1 rounded">MySQL</span>
+                            <span class="text-[10px] font-mono bg-slate-950 text-slate-300 px-2.5 py-1 rounded">Redis</span>
+                            <span class="text-[10px] font-mono bg-slate-950 text-slate-300 px-2.5 py-1 rounded">Swagger</span>
+                        </div>
+                    </div>
+                    <div class="p-6 border-t border-slate-800 bg-slate-950/40 flex items-center justify-between">
+                        <button onclick="openProjectModal('erp')" class="text-xs font-bold font-mono text-brand-spring hover:text-emerald-400 transition-colors flex items-center gap-1">
+                            <i class="fa-solid fa-code-branch"></i> View API Spec & Architecture
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 3: Logistics Management Software -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between hover:border-indigo-400/50 transition-all duration-300">
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl text-indigo-400"><i class="fa-solid fa-truck-fast"></i></span>
+                            <span class="text-[10px] font-mono text-teal-400 bg-teal-400/10 px-2 py-1 rounded uppercase font-bold border border-teal-400/20">Logistics & API</span>
+                        </div>
+                        <h3 class="text-xl font-bold">Logistics Management System</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Robust parcel-tracking system with integrated WhatsApp APIs for instant delivery statuses. Optimized parcel-search query latency from 800ms down to 180ms using customized database index configurations.
+                        </p>
+                        <!-- Tech Tags -->
+                        <div class="flex flex-wrap gap-1.5 pt-2">
+                            <span class="text-[10px] font-mono bg-slate-950 text-slate-300 px-2.5 py-1 rounded">Java 21</span>
+                            <span class="text-[10px] font-mono bg-slate-950 text-slate-300 px-2.5 py-1 rounded">WhatsApp API</span>
+                            <span class="text-[10px] font-mono bg-slate-950 text-slate-300 px-2.5 py-1 rounded">Hibernate</span>
+                            <span class="text-[10px] font-mono bg-slate-950 text-slate-300 px-2.5 py-1 rounded">PostgreSQL</span>
+                            <span class="text-[10px] font-mono bg-slate-950 text-slate-300 px-2.5 py-1 rounded">Git API</span>
+                        </div>
+                    </div>
+                    <div class="p-6 border-t border-slate-800 bg-slate-950/40 flex items-center justify-between">
+                        <button onclick="openProjectModal('logistics')" class="text-xs font-bold font-mono text-brand-spring hover:text-emerald-400 transition-colors flex items-center gap-1">
+                            <i class="fa-solid fa-code-branch"></i> View API Spec & Architecture
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Developer CLI Terminal Section -->
+    <section id="terminal" class="py-20 bg-slate-950">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <span class="text-xs font-mono text-brand-spring uppercase tracking-widest font-bold">Interactive Sandbox</span>
+                <h2 class="text-3xl font-extrabold mt-2">Pruthviraj's Developer Console</h2>
+                <p class="text-slate-400 text-sm mt-2">Query my credentials directly from this interactive UNIX shell console.</p>
+            </div>
+
+            <!-- Developer Terminal Sandbox -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl flex flex-col h-[400px]">
+                
+                <!-- Terminal Title Bar -->
+                <div class="bg-slate-950 px-4 py-3 flex items-center justify-between border-b border-slate-800">
+                    <div class="flex items-center space-x-2">
+                        <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                        <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                        <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                        <span class="text-xs font-mono text-slate-400 ml-2">bash - pruthviraj@backend:~/portfolio</span>
+                    </div>
+                    <div class="text-[10px] font-mono text-slate-500">v1.2.6_2026</div>
+                </div>
+
+                <!-- Terminal Content Screen -->
+                <div id="terminal-screen" class="p-5 flex-1 overflow-y-auto font-mono text-sm space-y-3 bg-slate-950 text-slate-300">
+                    <div class="text-slate-500">// Welcome to Pruthviraj's Interactive UNIX resume system.</div>
+                    <div class="text-slate-500">// Available commands: <span class="text-brand-spring">help</span>, <span class="text-brand-spring">get profile</span>, <span class="text-brand-spring">get skills</span>, <span class="text-brand-spring">clear</span></div>
+                    <div><span class="text-brand-accent">guest@backend:~$</span> <span class="text-white">get profile</span></div>
+                    <div class="text-slate-400 bg-slate-900/50 p-3 rounded border border-slate-800/80 text-xs whitespace-pre-wrap">{
+  "name": "Pruthviraj Patil",
+  "title": "Java Backend Developer",
+  "experience": "1 Year 8 Months",
+  "location": "Kolhapur, India",
+  "core_competence": "Microservices, Spring Boot, Spring Security, Apache Kafka, Redis, Docker"
+}</div>
+                    <div id="terminal-cursor-line" class="flex items-center space-x-2">
+                        <span class="text-brand-accent">guest@backend:~$</span>
+                        <input type="text" id="terminal-input" class="bg-transparent border-none outline-none focus:ring-0 text-white w-full font-mono" placeholder="Type help to see commands..." autofocus>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 relative overflow-hidden bg-[radial-gradient(ellipse_at_bottom,_var(--tw-gradient-stops))] from-slate-900/50 via-brand-darkBg to-brand-darkBg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Contact info card left -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-xs font-mono text-brand-spring uppercase tracking-widest font-bold">Contact Node</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Let's Discuss Your System Requirements</h2>
+                    <p class="text-slate-400 leading-relaxed text-sm">
+                        I am currently actively reviewing backend development roles, API integration tasks, and microservices architecture consulting roles. Reach out and expect a response within 24 hours.
+                    </p>
+
+                    <div class="space-y-4 pt-4">
+                        <a href="mailto:pruthviraj7191@gmail.com" class="flex items-center space-x-4 bg-slate-900/50 border border-slate-800 p-4 rounded-xl hover:border-brand-spring/40 transition-all group">
+                            <div class="h-10 w-10 bg-brand-spring/10 text-brand-spring rounded-lg flex items-center justify-center text-lg group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-mono text-slate-500 uppercase">Direct Email</h4>
+                                <p class="text-sm font-bold text-slate-200">pruthviraj7191@gmail.com</p>
+                            </div>
+                        </a>
+
+                        <a href="tel:+919767319474" class="flex items-center space-x-4 bg-slate-900/50 border border-slate-800 p-4 rounded-xl hover:border-brand-accent/40 transition-all group">
+                            <div class="h-10 w-10 bg-brand-accent/10 text-brand-accent rounded-lg flex items-center justify-center text-lg group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-mono text-slate-500 uppercase">Mobile Hotlines</h4>
+                                <p class="text-sm font-bold text-slate-200">+91 9767319474</p>
+                            </div>
+                        </a>
+
+                        <div class="flex items-center space-x-4 bg-slate-900/50 border border-slate-800 p-4 rounded-xl">
+                            <div class="h-10 w-10 bg-teal-500/10 text-teal-400 rounded-lg flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-mono text-slate-500 uppercase">Office Location</h4>
+                                <p class="text-sm font-bold text-slate-200">Kolhapur, Maharashtra, India</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Channels -->
+                    <div class="flex items-center space-x-4 pt-4 justify-start">
+                        <a href="https://github.com/pruthviraj1602" target="_blank" class="h-11 w-11 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 hover:border-slate-700 flex items-center justify-center text-lg transition-all">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                        <a href="https://linkedin.com/in/pruthviraj-patil-5b9068250" target="_blank" class="h-11 w-11 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 hover:border-slate-700 flex items-center justify-center text-lg transition-all">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contact form interactive right -->
+                <div class="lg:col-span-7 bg-slate-900/60 border border-slate-800 rounded-3xl p-6 sm:p-8 backdrop-blur-md">
+                    <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="space-y-1.5">
+                                <label for="form-name" class="text-xs font-mono text-slate-400">Your Identity Name</label>
+                                <input type="text" id="form-name" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm focus:border-brand-spring focus:ring-1 focus:ring-brand-spring outline-none transition-all text-white" placeholder="John Doe">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label for="form-email" class="text-xs font-mono text-slate-400">Electronic Mail Endpoint</label>
+                                <input type="email" id="form-email" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm focus:border-brand-spring focus:ring-1 focus:ring-brand-spring outline-none transition-all text-white" placeholder="john@domain.com">
+                            </div>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label for="form-subject" class="text-xs font-mono text-slate-400">Topic / Purpose</label>
+                            <input type="text" id="form-subject" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm focus:border-brand-spring focus:ring-1 focus:ring-brand-spring outline-none transition-all text-white" placeholder="Saga Pattern consulting / Recruitment query">
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label for="form-message" class="text-xs font-mono text-slate-400">Message Payload Body</label>
+                            <textarea id="form-message" rows="5" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm focus:border-brand-spring focus:ring-1 focus:ring-brand-spring outline-none transition-all text-white" placeholder="Describe project architecture or general query..."></textarea>
+                        </div>
+
+                        <!-- Success Alert Message Box (Custom Replacement for window.alert) -->
+                        <div id="form-success-alert" class="hidden bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono p-4 rounded-xl flex items-center gap-3">
+                            <i class="fa-solid fa-circle-check text-base"></i>
+                            <div>
+                                <span class="font-bold">POST SUCCESS:</span> Message delivered successfully. I'll reach back within 24 hours.
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 bg-brand-accent hover:bg-indigo-500 text-white font-bold rounded-xl transition-all shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i> POST /api/v1/contact
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Interactive Technical Project Spec Modals -->
+    <div id="project-modal" class="fixed inset-0 bg-brand-darkBg/90 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            
+            <!-- Modal Header -->
+            <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-950/80 sticky top-0">
+                <div class="flex items-center space-x-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-brand-spring animate-ping"></span>
+                    <span class="text-xs font-mono text-slate-400">Contract API Spec: Swagger UI v3.0</span>
+                </div>
+                <button onclick="closeProjectModal()" class="text-slate-400 hover:text-white transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Modal Content (Dynamically Updated via JavaScript) -->
+            <div class="p-6 space-y-6" id="modal-body-container">
+                <!-- Content injected dynamically -->
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-6 py-4 border-t border-slate-800 bg-slate-950/80 text-right sticky bottom-0">
+                <button onclick="closeProjectModal()" class="px-5 py-2 rounded-lg bg-slate-800 text-slate-300 hover:text-white text-xs font-mono">
+                    Close API Specification
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="bg-slate-950 border-t border-slate-900 py-12 text-center text-sm text-slate-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            
+            <div class="flex items-center justify-center space-x-3">
+                <div class="h-8 w-8 rounded-lg bg-brand-spring/10 text-brand-spring flex items-center justify-center text-sm">
+                    <i class="fa-solid fa-code"></i>
+                </div>
+                <span class="font-bold tracking-widest text-slate-400 font-mono text-xs">PRUTHVIRAJ PATIL PORTFOLIO</span>
+            </div>
+
+            <p class="max-w-md mx-auto text-xs text-slate-600">
+                Crafted with modern Tailwind CSS & Vanilla ES6 components. Entire system containerized to fit single-page compilation guidelines perfectly.
+            </p>
+
+            <div class="text-[11px] font-mono text-slate-600">
+                &copy; 2026 Pruthviraj Patil. All API routes healthy.
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Interaction Scripts -->
+    <script>
+        // Toggle mobile responsive nav menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on clicking links
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Interactive Categorized Skills Filter Mechanism
+        function filterSkills(category) {
+            const tabs = document.querySelectorAll('.skill-tab');
+            const cards = document.querySelectorAll('.skill-card');
+
+            // Set dynamic active layout state
+            tabs.forEach(tab => {
+                tab.classList.remove('active', 'text-brand-spring', 'border-brand-spring');
+                tab.classList.add('text-slate-400', 'border-slate-800');
+            });
+
+            // Highlight chosen tab
+            event.target.classList.add('active', 'text-brand-spring', 'border-brand-spring');
+            event.target.classList.remove('text-slate-400', 'border-slate-800');
+
+            // Hide/Show categorized skill nodes
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.classList.remove('hidden');
+                    card.classList.add('flex');
+                } else {
+                    card.classList.add('hidden');
+                    card.classList.remove('flex');
+                }
+            });
+        }
+
+        // Event-Driven Microservices Simulation Logic
+        let simulationTimer = null;
+        function triggerSagaSimulation() {
+            // Prevent multiple parallel queues
+            if (simulationTimer) return;
+
+            const btn = document.getElementById('simulate-btn');
+            btn.disabled = true;
+            btn.classList.add('opacity-50');
+
+            const logPane = document.getElementById('saga-logs');
+            logPane.innerHTML = ''; // Reset logs
+
+            const nodes = {
+                gateway: document.getElementById('node-gateway'),
+                order: document.getElementById('node-order'),
+                kafka: document.getElementById('node-kafka'),
+                inventory: document.getElementById('node-inventory'),
+                redis: document.getElementById('node-redis'),
+                notification: document.getElementById('node-notification')
+            };
+
+            const arrows = {
+                gatewayToOrder: document.getElementById('arrow-gateway-order'),
+                orderToKafka: document.getElementById('arrow-order-kafka')
+            };
+
+            // Stage sequence loggers and highlights
+            const steps = [
+                {
+                    log: "POST /api/v1/orders dispatched to Spring Cloud Gateway...",
+                    exec: () => {
+                        nodes.gateway.classList.add('border-brand-accent', 'scale-105', 'shadow-[0_0_15px_rgba(99,102,241,0.5)]');
+                    }
+                },
+                {
+                    log: "Spring Cloud Gateway decoded JWT & verified RBAC access successfully.",
+                    exec: () => {
+                        arrows.gatewayToOrder?.classList.add('text-brand-accent');
+                    }
+                },
+                {
+                    log: "Gateway routed event payload to Order-Service.",
+                    exec: () => {
+                        nodes.order.classList.add('border-brand-spring', 'scale-105', 'shadow-[0_0_15px_rgba(74,222,128,0.5)]');
+                    }
+                },
+                {
+                    log: "Order-Service initialized Saga pattern. Created 'PENDING' Order record in Db.",
+                    exec: () => {
+                        arrows.orderToKafka?.classList.add('text-brand-spring');
+                    }
+                },
+                {
+                    log: "OrderPlaced Event dispatched to Apache Kafka queue 'orders-topic'...",
+                    exec: () => {
+                        nodes.kafka.classList.add('border-orange-400', 'scale-105', 'shadow-[0_0_15px_rgba(251,146,60,0.5)]');
+                    }
+                },
+                {
+                    log: "Kafka distributed event down to matching consumer: Inventory-Service.",
+                    exec: () => {
+                        nodes.inventory.classList.add('border-teal-400', 'scale-105', 'shadow-[0_0_15px_rgba(45,212,191,0.5)]');
+                    }
+                },
+                {
+                    log: "Inventory-Service isolated & adjusted warehouse stocks successfully.",
+                    exec: () => {}
+                },
+                {
+                    log: "Invalidating hot-cache in Redis for stock catalogue keys...",
+                    exec: () => {
+                        nodes.redis.classList.add('border-rose-500', 'scale-105', 'shadow-[0_0_15px_rgba(244,63,94,0.5)]');
+                    }
+                },
+                {
+                    log: "Redis Cache cleared successfully. Dashboard updates completed.",
+                    exec: () => {}
+                },
+                {
+                    log: "Message Event dispatched to Notification service.",
+                    exec: () => {
+                        nodes.notification.classList.add('border-pink-400', 'scale-105', 'shadow-[0_0_15px_rgba(244,114,182,0.5)]');
+                    }
+                },
+                {
+                    log: "WhatsApp automated confirmation API dispatched to user (+919767319474).",
+                    exec: () => {}
+                },
+                {
+                    log: "Saga distributed transaction committed. Order status: 'COMPLETED'.",
+                    exec: () => {
+                        // All green highlights finalized!
+                        logPane.innerHTML += `<div class="text-brand-spring font-bold mt-2">>>> SAGA TRANSACTION COMPLETED SUCCESSFULLY [200 OK]</div>`;
+                        btn.disabled = false;
+                        btn.classList.remove('opacity-50');
+                        simulationTimer = null;
+                    }
+                }
+            ];
+
+            let index = 0;
+            function runNextStep() {
+                if (index < steps.length) {
+                    const currentStep = steps[index];
+                    logPane.innerHTML += `<div class="text-slate-300 font-mono text-xs">> ${currentStep.log}</div>`;
+                    logPane.scrollTop = logPane.scrollHeight;
+                    currentStep.exec();
+                    index++;
+                    simulationTimer = setTimeout(runNextStep, 900);
+                }
+            }
+
+            runNextStep();
+        }
+
+        function resetSagaSimulation() {
+            if (simulationTimer) {
+                clearTimeout(simulationTimer);
+                simulationTimer = null;
+            }
+
+            const btn = document.getElementById('simulate-btn');
+            btn.disabled = false;
+            btn.classList.remove('opacity-50');
+
+            const logPane = document.getElementById('saga-logs');
+            logPane.innerHTML = '<div class="text-slate-500">> System Ready to Orchestrate...</div>';
+
+            const elementIds = ['node-gateway', 'node-order', 'node-kafka', 'node-inventory', 'node-redis', 'node-notification'];
+            elementIds.forEach(id => {
+                const el = document.getElementById(id);
+                el.className = "bg-slate-900 border border-slate-800 p-4 rounded-xl text-center relative transition-all duration-300";
+            });
+
+            const arrowIds = ['arrow-gateway-order', 'arrow-order-kafka'];
+            arrowIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.className = "fa-solid fa-arrow-right-long text-slate-700 font-bold text-xl";
+            });
+        }
+
+        // Terminal CLI execution logic
+        const terminalInput = document.getElementById('terminal-input');
+        const terminalScreen = document.getElementById('terminal-screen');
+        const cursorLine = document.getElementById('terminal-cursor-line');
+
+        terminalInput.addEventListener('keydown', function(event) {
+            if (event.key === 'Enter') {
+                const command = terminalInput.value.trim().toLowerCase();
+                executeTerminalCommand(command);
+                terminalInput.value = '';
+            }
+        });
+
+        function executeTerminalCommand(cmd) {
+            // Append the echoed line
+            const echoLine = document.createElement('div');
+            echoLine.innerHTML = `<span class="text-brand-accent">guest@backend:~$</span> <span class="text-white">${cmd}</span>`;
+            terminalScreen.insertBefore(echoLine, cursorLine);
+
+            const resultContainer = document.createElement('div');
+            resultContainer.className = "text-slate-400 font-mono text-xs whitespace-pre-wrap bg-slate-900/40 p-3 rounded border border-slate-800/80 my-2";
+
+            if (cmd === 'help') {
+                resultContainer.innerHTML = `Available UNIX Shell Commands:
+  - <span class="text-brand-spring">get profile</span>   : Displays Pruthviraj's personal summary
+  - <span class="text-brand-spring">get skills</span>    : Detailed categorical display of tech stacks
+  - <span class="text-brand-spring">get contact</span>   : Returns complete contact details and links
+  - <span class="text-brand-spring">clear</span>         : Clears terminal outputs`;
+            } else if (cmd === 'get profile') {
+                resultContainer.innerHTML = `{
+  "name": "Pruthviraj Patil",
+  "title": "Java Backend Developer | Microservices | Spring Boot",
+  "experience": "1 Year 8 Months",
+  "location": "Kolhapur, Maharashtra, India",
+  "summary": "Backend specialist creating high-throughput cloud endpoints. Experience with AWS EC2/S3/RDS, Docker container configurations, Kafka streaming channels, and Saga state management orchestrators."
+}`;
+            } else if (cmd === 'get skills') {
+                resultContainer.innerHTML = `Category: Languages
+  -> Java 21, Python, SQL, HTML, CSS
+Category: Frameworks
+  -> Spring Boot, Hibernate JPA, Spring MVC, Spring Cloud, Spring Security, React.js
+Category: Infrastructure & DBs
+  -> AWS RDS/S3/EC2, Docker, PostgreSQL, MySQL, Redis Cache, Apache Kafka, Jenkins CI/CD`;
+            } else if (cmd === 'get contact') {
+                resultContainer.innerHTML = `Email       : pruthviraj7191@gmail.com
+Mobile      : +91 9767319474
+Location    : Thergaon, Shahuwadi, Kolhapur
+GitHub      : github.com/pruthviraj1602
+LinkedIn    : linkedin.com/in/pruthviraj-patil-5b9068250`;
+            } else if (cmd === 'clear') {
+                // Remove all nodes except the cursor line
+                const children = Array.from(terminalScreen.children);
+                children.forEach(child => {
+                    if (child !== cursorLine) {
+                        child.remove();
+                    }
+                });
+                return;
+            } else {
+                resultContainer.className = "text-red-400 font-mono text-xs my-2";
+                resultContainer.innerHTML = `bash: command not found: ${cmd}. Type 'help' for possible entries.`;
+            }
+
+            terminalScreen.insertBefore(resultContainer, cursorLine);
+            terminalScreen.scrollTop = terminalScreen.scrollHeight;
+        }
+
+        // Custom Project Modals Content Provider
+        const projectSpecs = {
+            ecommerce: {
+                title: "E-Commerce Microservices Platform Specs",
+                architecture: "Domain-Driven Design with decentralized data stores (PostgreSQL / AWS RDS) and Event-Sourcing pattern backed by Saga transaction logic.",
+                endpoints: [
+                    { method: "POST", path: "/api/v1/auth/register", desc: "User self-registration. Encrypts credentials with BCrypt, stores Roles.", response: "201 Created | { token, userRef }" },
+                    { method: "POST", path: "/api/v1/orders", desc: "Trigger transactional Saga creation. Dispatches events to Order-Placed Kafka topic.", response: "202 Accepted | { transactionId, status: 'PENDING' }" },
+                    { method: "GET", path: "/api/v1/products/cache", desc: "Retrieve hot-path catalogue. Employs Redis cache fallback.", response: "200 OK | [ { productSpecs } ] (Cache-hit: true)" },
+                    { method: "POST", path: "/api/v1/insights/generate", desc: "Analyzes usage charts utilizing local Ollama AI pipelines.", response: "200 OK | { customRecommendations: [ ... ] }" }
+                ]
+            },
+            erp: {
+                title: "Enterprise Resource ERP System Specs",
+                architecture: "Secure corporate SaaS platform employing tight Spring Security configuration filters. Complete with geolocation-based verification modules.",
+                endpoints: [
+                    { method: "POST", path: "/api/v1/admin/roles/grant", desc: "SuperAdmin dynamically updating user access scopes.", response: "200 OK | { message: 'Granted ACCESS_EMPLOYEE' }" },
+                    { method: "POST", path: "/api/v1/hr/attendance/checkin", desc: "Saves location latitude/longitude and registers worker timestamp.", response: "201 Created | { verifiedDistance: '15m', checkInCompleted: true }" },
+                    { method: "GET", path: "/api/v1/dashboard/analytics", desc: "Aggregated query projections reducing page response metrics by 45%.", response: "200 OK | { quarterlyRevenue, inventoryTurnover }" }
+                ]
+            },
+            logistics: {
+                title: "Logistics Tracking Platform Specs",
+                architecture: "High-volume cargo operations application configured with custom composite PostgreSQL indexes for fast parcel lookups.",
+                endpoints: [
+                    { method: "POST", path: "/api/v1/shipments/lr/generate", desc: "Generates bulk Lorry Receipts and triggers driver task dispatch queue.", response: "201 Created | { lrNumber, driverMobile }" },
+                    { method: "GET", path: "/api/v1/shipments/track/{lrNum}", desc: "Real-time query of cargo. Speed optimized (800ms -> 180ms) via index structures.", response: "200 OK | { lrNum, origin, currentCheckpoint, ETA }" },
+                    { method: "POST", path: "/api/v1/shipments/notify/whatsapp", desc: "Triggers notification webhook integrating WhatsApp Business API interfaces.", response: "200 OK | { messageSid, status: 'DELIVERED' }" }
+                ]
+            }
+        };
+
+        function openProjectModal(projectId) {
+            const spec = projectSpecs[projectId];
+            if (!spec) return;
+
+            const modal = document.getElementById('project-modal');
+            const container = document.getElementById('modal-body-container');
+
+            // Render details matching the swagger specifications
+            let endpointRows = '';
+            spec.endpoints.forEach(ep => {
+                const methodColor = ep.method === 'POST' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' : 'bg-sky-500/10 text-sky-400 border-sky-500/20';
+                endpointRows += `
+                <div class="border border-slate-800 rounded-xl p-4 bg-slate-950 space-y-2">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-xs font-mono font-bold px-2 py-0.5 rounded border ${methodColor}">${ep.method}</span>
+                        <span class="text-xs font-mono font-bold text-slate-200">${ep.path}</span>
+                    </div>
+                    <p class="text-xs text-slate-400 font-sans">${ep.desc}</p>
+                    <div class="bg-slate-900 p-2.5 rounded font-mono text-[10px] text-slate-400 border border-slate-800">
+                        <span class="text-slate-500">// Response Body:</span> ${ep.response}
+                    </div>
+                </div>`;
+            });
+
+            container.innerHTML = `
+                <div>
+                    <h3 class="text-2xl font-bold text-slate-100">${spec.title}</h3>
+                    <p class="text-xs text-slate-400 font-mono mt-1">Status Code: 200 SUCCESS | System Architecture: Active</p>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="text-sm font-bold text-brand-spring">Core Infrastructure Layout</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">${spec.architecture}</p>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="text-sm font-bold text-brand-accent">Available REST API Endpoint Schema</h4>
+                    <div class="space-y-3">
+                        ${endpointRows}
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('project-modal');
+            modal.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        // Handle custom contact form operations
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('form-name').value;
+            const email = document.getElementById('form-email').value;
+            const subject = document.getElementById('form-subject').value;
+            const msg = document.getElementById('form-message').value;
+
+            // Trigger visual feedback
+            const alertBox = document.getElementById('form-success-alert');
+            alertBox.classList.remove('hidden');
+
+            // Reset Form Values
+            document.getElementById('contact-form').reset();
+
+            // Smoothly auto-hide feedback alerts after 5 seconds
+            setTimeout(() => {
+                alertBox.classList.add('hidden');
+            }, 6000);
+        }
+    </script>
+</body>
+</html>
